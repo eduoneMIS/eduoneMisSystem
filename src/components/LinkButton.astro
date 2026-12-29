@@ -2,16 +2,26 @@
 interface Props {
   href: string;
   external?: boolean;
+  icon?: string;
+  variant?: 'glass' | 'accent';
 }
 
-const { href, external = false } = Astro.props;
+const { href, external = false, icon, variant = 'glass' } = Astro.props;
 ---
 
 <a
-  class="ntroduce-link"
+  class:list={['action-link', `action-link--${variant}`]}
   href={href}
-  target={external ? '_blank' : undefined}
-  rel={external ? 'noopener' : undefined}
+  {...external ? { target: '_blank', rel: 'noopener' } : {}}
 >
-  <slot />
+  {icon && <i class:list={['bx', icon, 'action-link__icon']} aria-hidden="true" />}
+  <span class="action-link__label"><slot /></span>
+  {
+    external && (
+      <>
+        <i class="bx bx-link-external action-link__ext" aria-hidden="true" />
+        <span class="sr-only">（另開新視窗）</span>
+      </>
+    )
+  }
 </a>

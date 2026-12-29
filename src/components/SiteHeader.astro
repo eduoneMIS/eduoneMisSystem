@@ -4,37 +4,41 @@ import logo from '../assets/media/im-logo.png';
 import { base } from '../utils/url';
 
 interface Props {
-  variant?: 'home' | 'page';
-  title?: string;
+  active?: 'home' | 'assistant' | 'category';
 }
 
-const { variant = 'home', title = '' } = Astro.props;
+const { active = 'home' } = Astro.props;
+const legacyUrl = 'https://hackmd.io/@eduone-imstudy-MIS/rJHyKhJ6s';
 ---
 
-{
-  variant === 'home' ? (
-    <div class="title-bar">
-      <div class="name-area">
-        <Image src={logo} alt="愛學館 logo" class="logo" loading="eager" />
-        <h3 class="page-title"> {title}</h3>
-      </div>
-      <footer class="footer-bar">
-        <a href={`${base}assistant.html`}>
-          <i class="bx bx-compass" aria-hidden="true" />
-          資訊助手
-        </a>
-        <a href="https://hackmd.io/@eduone-imstudy-MIS/rJHyKhJ6s" target="_blank" rel="noopener">
-          <i class="bx bx-receipt" aria-hidden="true" />
-          回到舊版
-        </a>
-      </footer>
-    </div>
-  ) : (
-    <div class="title-bar">
-      <a href={base} aria-label="返回技術支援首頁">
-        <i class="bx bx-arrow-back" aria-hidden="true" />
+<header class="site-header page">
+  <div class="site-header__inner glass">
+    <a class="brand" href={base} aria-label="愛學館 技術支援中心 首頁">
+      <Image src={logo} alt="" class="brand__logo" loading="eager" width={38} height={38} />
+      <span class="brand__name">技術支援中心</span>
+    </a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <a
+        class:list={['site-nav__link', { 'is-active': active === 'assistant' }]}
+        href={`${base}assistant.html`}
+        aria-current={active === 'assistant' ? 'page' : undefined}
+      >
+        <i class="bx bx-compass" aria-hidden="true"></i>
+        <span>資訊助手</span>
       </a>
-      <h3 class="page-title">{title}</h3>
-    </div>
-  )
-}
+      <a
+        class:list={['site-nav__link', { 'is-active': active === 'category' }]}
+        href={`${base}category_Study123.html`}
+        aria-current={active === 'category' ? 'page' : undefined}
+      >
+        <i class="bx bx-cog" aria-hidden="true"></i>
+        <span>設定流程</span>
+      </a>
+      <a class="site-nav__link" href={legacyUrl} target="_blank" rel="noopener">
+        <i class="bx bx-receipt" aria-hidden="true"></i>
+        <span>舊版</span>
+        <span class="sr-only">（另開新視窗）</span>
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,9 +1,13 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import logo from '../assets/media/im-logo.png';
+import { withBase } from '../utils/url';
+import { assistantFlow } from '../data/assistantFlow';
 import '../styles/assistant.css';
+
+const start = assistantFlow.start;
+const studyUrl = withBase('category_Study123.html');
 ---
 
 <Layout
@@ -13,39 +17,87 @@ import '../styles/assistant.css';
   ogTitle="愛學館-資訊助手"
   ogDescription="學習王快速除錯引導"
 >
-  <div class="group-box">
-    <div class="menu-bar">
-      <Image src={logo} alt="愛學館 logo" loading="eager" />
-      <div class="buttonArea">
-        <button id="go-home" type="button">
-          <i class="bx bx-reset" aria-hidden="true"></i>
-          <span class="btn-label">重設問題</span>
-        </button>
-      </div>
+  <SiteHeader active="assistant" />
+
+  <main id="main" class="page assistant-page">
+    <header class="assistant-intro">
+      <h1 class="assistant-intro__title">資訊助手</h1>
+      <p class="assistant-intro__lead">
+        回答幾個問題，快速找到對應的排除步驟，不必自己翻找教學。
+      </p>
+    </header>
+
+    <div id="assistant-app" class="assistant-console glass">
+      <aside class="assistant-rail" aria-label="引導進度">
+        <p class="assistant-rail__label">
+          <i class="bx bx-history" aria-hidden="true"></i>
+          目前路徑
+        </p>
+        <ol id="flow-trail" class="flow-trail">
+          <li>
+            <span class="trail-chip is-current" aria-current="step">
+              <span class="trail-chip__dot" aria-hidden="true">1</span>
+              {start.trail}
+            </span>
+          </li>
+        </ol>
+        <div class="assistant-rail__actions">
+          <button id="flow-back" class="btn btn--ghost btn--sm" type="button" hidden>
+            <i class="bx bx-arrow-back" aria-hidden="true"></i>
+            上一步
+          </button>
+          <button id="flow-reset" class="btn btn--ghost btn--sm" type="button">
+            <i class="bx bx-reset" aria-hidden="true"></i>
+            重新開始
+          </button>
+        </div>
+        <p class="assistant-rail__tip">
+          想直接看圖文步驟？<a class="text-link" href={studyUrl}>完整設定流程</a>
+        </p>
+      </aside>
+
+      <section class="assistant-stage" aria-labelledby="flow-title">
+        <header class="stage-head">
+          <span class="stage-icon" aria-hidden="true"><i class={`bx ${start.icon}`}></i></span>
+          <div class="stage-heading">
+            <h2 id="flow-title" class="stage-title" tabindex="-1">{start.title}</h2>
+            <p id="flow-lead" class="stage-lead">{start.lead}</p>
+          </div>
+        </header>
+
+        <div id="flow-options" class="flow-options flow-options--root">
+          {
+            start.options!.map((option) => (
+              <button class="flow-option" type="button" data-next={option.next}>
+                <span class="flow-option__icon" aria-hidden="true">
+                  <i class={`bx ${option.icon}`} />
+                </span>
+                <span class="flow-option__text">
+                  <span class="flow-option__label">{option.label}</span>
+                  {option.hint && <span class="flow-option__hint">{option.hint}</span>}
+                </span>
+                <i class="bx bx-chevron-right flow-option__arrow" aria-hidden="true" />
+              </button>
+            ))
+          }
+        </div>
+
+        <div id="flow-result" class="flow-result" hidden></div>
+        <div id="flow-memo" class="flow-memo"></div>
+      </section>
     </div>
 
-    <div class="area">
-      <div class="big-title">
-        <i class="bx bx-message-dots" aria-hidden="true"></i>
-        <h2 class="title-text">您遇到什麼問題呢</h2>
-      </div>
-      <div class="qustion">
-        <button class="choose" id="checkPowerStatusBtn" type="button">
-          <i class="bx bxs-traffic-barrier" aria-hidden="true"></i>
-          <span class="btn-label">停電相關問題</span>
-        </button>
-        <button class="choose" id="handleSoftwareLoginFailureBtn" type="button">
-          <i class="bx bx-log-in" aria-hidden="true"></i>
-          <span class="btn-label">學習王無法使用</span>
-        </button>
-      </div>
-      <div class="memo">
-        <!-- 透過 app.js 新增問題 -->
-      </div>
-    </div>
+    <p id="flow-status" class="sr-only" role="status" aria-live="polite"></p>
 
-    <SiteFooter tone="muted" />
-  </div>
+    <noscript>
+      <p class="noscript">
+        此資訊助手需要啟用 JavaScript 才能使用，請直接前往
+        <a class="text-link" href={studyUrl}>完整設定流程</a>。
+      </p>
+    </noscript>
+  </main>
+
+  <SiteFooter />
 
   <script>
     import '../scripts/assistantApp.js';

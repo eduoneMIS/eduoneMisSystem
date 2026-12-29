@@ -1,14 +1,52 @@
 :root {
+  color-scheme: dark;
+
+  /* 品牌色 */
   --color-primary: #0f4c81;
-  --color-surface: aliceblue;
+  --color-primary-deep: #041226;
+  --color-night: #06182f;
   --color-accent: #f7bb01;
-  --color-text-muted: #526d82;
-  --color-white: #fff;
-  --radius-card: 15px;
-  --radius-control: 10px;
-  --shadow-elevated: 0 0 50px -10px rgba(0, 0, 0, 0.5);
-  --shadow-hover: 0 0 10px 1px rgba(0, 0, 0, 0.5);
-  --font-family-base: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
-  --transition-base: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  --color-accent-bright: #ffd24a;
+  --color-on-accent: #14243a;
+
+  /* 文字 */
+  --color-text: #f3f8ff;
+  --color-text-soft: rgba(228, 240, 255, 0.84);
+  --color-text-muted: rgba(208, 226, 248, 0.74);
+  --color-success: #8ff0c4;
+  --color-danger: #ffb3a6;
+
+  /* 極光背景 */
+  --aurora-blue: #1f6fd0;
+  --aurora-cyan: #2bb3e6;
+  --aurora-teal: #1b8f9c;
+  --aurora-gold: #f7bb01;
+
+  /* 液態玻璃 */
+  --glass-blur-sm: 12px;
+  --glass-blur-md: 18px;
+  --glass-blur-lg: 32px;
+  --glass-saturate: 160%;
+  --glass-tint: rgba(255, 255, 255, 0.06);
+  --glass-tint-hover: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 18px 50px rgba(1, 9, 24, 0.42);
+  --glass-shadow-hover: 0 24px 64px rgba(1, 9, 24, 0.5);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(0, 8, 22, 0.22);
+
+  /* 圓角 */
+  --radius-panel: 26px;
+  --radius-card: 20px;
+  --radius-inner: 14px;
+  --radius-pill: 999px;
+
+  /* 字型與動態 */
+  --font-family-base: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: background-color 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.4s var(--ease-out), color 0.2s ease, transform 0.4s var(--ease-out),
+    opacity 0.3s ease;
+
+  /* 版面 */
+  --page-max: 1120px;
+  --page-pad: clamp(14px, 4vw, 32px);
 }

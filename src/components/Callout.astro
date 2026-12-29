@@ -1,0 +1,12 @@
+---
+interface Props {
+  tone?: 'info' | 'warning';
+}
+
+const { tone = 'warning' } = Astro.props;
+---
+
+<p class:list={['callout', `callout--${tone}`]}>
+  <i class="bx bx-info-circle callout__icon" aria-hidden="true"></i>
+  <span class="callout__body"><slot /></span>
+</p>

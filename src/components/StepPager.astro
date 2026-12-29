@@ -1,0 +1,42 @@
+---
+interface StepLink {
+  id: string;
+  title: string;
+}
+
+interface Props {
+  prev?: StepLink;
+  next?: StepLink;
+}
+
+const { prev, next } = Astro.props;
+---
+
+<nav class="step-pager" aria-label="步驟切換">
+  {
+    prev && (
+      <a class="step-pager__link step-pager__link--prev" href={`#${prev.id}`}>
+        <span class="step-pager__hint">
+          <i class="bx bx-arrow-back" aria-hidden="true" />
+          上一步
+        </span>
+        <span class="step-pager__title">{prev.title}</span>
+      </a>
+    )
+  }
+  <a class="step-pager__top" href="#top">
+    <i class="bx bx-up-arrow-alt" aria-hidden="true" />
+    回到頂端
+  </a>
+  {
+    next && (
+      <a class="step-pager__link step-pager__link--next" href={`#${next.id}`}>
+        <span class="step-pager__hint">
+          下一步
+          <i class="bx bx-right-arrow-alt" aria-hidden="true" />
+        </span>
+        <span class="step-pager__title">{next.title}</span>
+      </a>
+    )
+  }
+</nav>

@@ -2,11 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import SectionCard from '../components/SectionCard.astro';
 import MediaCard from '../components/MediaCard.astro';
 import LinkButton from '../components/LinkButton.astro';
-import '../styles/category_Study123.css';
+import Callout from '../components/Callout.astro';
+import StepPager from '../components/StepPager.astro';
 import { withBase } from '../utils/url';
+import '../styles/category_Study123.css';
 
 import powerOn from '../assets/media/power-on.webp';
 import ledNormal from '../assets/media/led-normal.webp';
@@ -23,6 +24,34 @@ const powerOffMedia = withBase('media/power-off.webp');
 const powerUrl = 'https://nds.taipower.com.tw/ndsWeb/ndft112.aspx';
 const synologyAssistantUrl =
   'https://global.synologydownload.com/download/Utility/Assistant/7.0.3-50049/Windows/synology-assistant-7.0.3-50049.exe?model=DS220%2B&bays=2&dsm_version=7.1.1&build_number=42962';
+
+const stepLinks = [
+  { id: 'step1', num: '1', nav: '確認電力' },
+  { id: 'step2', num: '2', nav: 'NAS 開機' },
+  { id: 'step3', num: '3', nav: '開啟容器' },
+  { id: 'step4', num: '4', nav: '萬試通軟體' },
+  { id: 'step5', num: '5', nav: '補教系統' },
+  { id: 'overlist01', num: null, nav: '停電 NAS 關機' },
+];
+
+const steps = [
+  { id: 'step1', pager: 'Step 1 確認電力' },
+  { id: 'step2', pager: 'Step 2 NAS 開機' },
+  { id: 'step3', pager: 'Step 3 開啟容器' },
+  { id: 'step4', pager: 'Step 4 萬試通軟體' },
+  { id: 'step5', pager: 'Step 5 補教系統' },
+  { id: 'overlist01', pager: '停電前的 NAS 關機' },
+];
+
+const pagers = Object.fromEntries(
+  steps.map((step, index) => [
+    step.id,
+    {
+      prev: index > 0 ? { id: steps[index - 1].id, title: steps[index - 1].pager } : undefined,
+      next: index < steps.length - 1 ? { id: steps[index + 1].id, title: steps[index + 1].pager } : undefined,
+    },
+  ])
+);
 ---
 
 <Layout
@@ -32,275 +61,362 @@ const synologyAssistantUrl =
   ogTitle="愛學館-官方技術支援"
   ogDescription="學習王快速除錯"
 >
-  <SiteHeader variant="page" title="學習王設定流程" />
+  <SiteHeader active="category" />
 
-  <SectionCard id="step1">
-    <div class="title">
-      Step 1 確認電力 - 請前往機房請確認您的電力狀態以及插座是否穩妥(已正常可跳過)
-    </div>
-    <div class="ntroduce">
-      您可以確認當前區域的目前供電狀態以及停電公告
-      <LinkButton href={powerUrl} external>台灣電力公司供電查詢</LinkButton>
-    </div>
-  </SectionCard>
+  <main id="main" class="page category-page">
+    <header class="page-hero glass">
+      <h1 class="page-hero__title">學習王設定流程</h1>
+      <p class="page-hero__lead">
+        從確認電力、NAS 開機到補教系統帳號，依序完成 5 個步驟。收到停電通知時，請直接查看最後的「停電前 NAS 關機」。
+      </p>
+    </header>
 
-  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
+    <nav class="step-nav glass" aria-label="步驟導覽">
+      <ol class="step-nav__list">
+        {
+          stepLinks.map((link) => (
+            <li class="step-nav__item">
+              <a class="step-nav__link" href={`#${link.id}`} data-step-link={link.id}>
+                {link.num ? (
+                  <span class="step-nav__num" aria-hidden="true">{link.num}</span>
+                ) : (
+                  <span class="step-nav__num step-nav__num--icon" aria-hidden="true">
+                    <i class="bx bx-power-off" />
+                  </span>
+                )}
+                <span class="step-nav__label">{link.nav}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
 
-  <SectionCard id="step2">
-    <div class="title">Step 2 NAS開機 - 按下主機開機鍵並等待10秒正常開機</div>
-    <div class="ntroduce">確認disk燈號以及lan網孔的燈號皆呈現綠色閃爍</div>
-    <div class="imgItems">
-      <MediaCard
-        image={powerOn}
-        alt="NAS 主機開機鍵位置示意圖"
-        caption="開機"
-      >
-        <ol class="text-items">
-          <li>按下開機鍵並等待10~20秒左右</li>
-        </ol>
-      </MediaCard>
-      <MediaCard
-        image={ledNormal}
-        alt="NAS 燈號正常閃爍示意圖"
-        caption="確認燈號"
-      >
-        <ol class="text-items">
-          <li>聽到嗶聲</li>
-          <li>STATUS, LAN1/LAN2, DISK1, DISK2 都有亮起綠色燈號，代表已正常開機</li>
-        </ol>
-      </MediaCard>
-    </div>
-  </SectionCard>
-
-  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
-
-  <SectionCard id="step3">
-    <div class="title">Step 3 開啟容器 - 查詢館內IP&amp;容器開關</div>
-    <div class="ntroduce">
-      請先下載 " IP找尋助手 "
-      <LinkButton href={synologyAssistantUrl} external>
-        IP找尋助手 ( Synology Assistant_檔案大小: 10.2MB ) 下載
-      </LinkButton>
-    </div>
-    <div class="ntroduce">
-      或者是您也可以直接觀看 "教學影片"
-      <LinkButton href="https://youtu.be/IXfPnnFkWYo" external>NAS系統開容器 教學影片</LinkButton>
-    </div>
-    <div class="imgItems">
-      <MediaCard
-        image={ipSearch}
-        alt="使用 Synology Assistant 搜尋 NAS IP 的畫面"
-        caption="使用Assistant找尋您的IP"
-        href="https://youtu.be/aqv1bY7lNnI"
-      >
-        <ol class="text-items">
-          <li>打開Synology Assistant</li>
-          <li>搜尋找到NAS主機名稱為「Study123」的NAS IP</li>
-        </ol>
-      </MediaCard>
-      <MediaCard
-        image={enableContainer}
-        alt="開啟 NAS 管理系統中容器的畫面"
-        caption="開啟NAS管理系統中的容器"
-        href="https://youtu.be/sFu5Ga1GgTY"
-      >
-        <ol class="text-items">
-          <li>將您的NAS IP輸入到瀏覽器中</li>
-          <li>登入NAS控制頁面(帳號密碼若忘記請與資訊部索取)</li>
-          <li>進入docker&gt;容器&gt;開啟名為hls-ubuntu容器</li>
-        </ol>
-        <br />
-        <span class="notice">
-          特別注意：因為synology公司NAS系統更新的關係，有可能您的docker會改為Container Manager
-        </span>
-      </MediaCard>
-    </div>
-  </SectionCard>
-
-  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
-
-  <SectionCard id="step4">
-    <div class="title">Step 4 萬試通軟體 - 安裝/重裝軟體</div>
-    <div class="ntroduce ntroduce--center">
-      " 若是場館有隨身碟，可以直接複製正常電腦的study123資料夾到異常的電腦，這樣是最快速方便的方式 "
-    </div>
-    <div class="ntroduce">
-      請先下載 " Study123暫時性解決方案 壓縮包 "
-      <LinkButton href="http://gofile.me/5XgKF/UcclNmqZN" external>
-        Study123暫時性解決方案 壓縮包 ( Study123暫時性解決方案_檔案大小: 809MB ) 下載
-      </LinkButton>
-      <LinkButton href="https://tw.bandisoft.com/bandizip/" external>
-        免費好用的解壓縮工具 ( BandZip_檔案大小: 6.89MB ) 下載
-      </LinkButton>
-    </div>
-    <div class="ntroduce">
-      或者是您也可以直接觀看 "教學影片"
-      <LinkButton href="https://youtu.be/fMbDeselCko" external>學習王安裝/重裝軟體 教學影片</LinkButton>
-    </div>
-    <div class="imgItems">
-      <MediaCard
-        image={extract}
-        alt="解壓縮 Study123 壓縮包的畫面"
-        caption="解壓縮軟體包"
-        href="https://youtu.be/dHpuw9ItrlE"
-      >
-        <ol class="text-items">
-          <li>將下載下來的Study123壓縮包雙擊點開</li>
-          <li>將Study123資料夾拖曳至桌面</li>
-          <li>等待解壓縮</li>
-        </ol>
-      </MediaCard>
-
-      <MediaCard
-        image={configIp}
-        alt="修改 config.txt 中 NAS IP 的畫面"
-        caption="修改config.txt的IP"
-        href="https://youtu.be/0OebNx3xZYw"
-      >
-        <ol class="text-items">
-          <li>進入 Study123 &gt; Resorce &gt; config.txt 雙擊點開</li>
-          <li>將您NAS的IP輸入影片中的範圍</li>
-          <li>儲存並離開config.txt</li>
-        </ol>
-        <br />
-        <span class="notice">
-          特別注意：您的NAS IP 為您在
-          <a href={synologyAssistantUrl} target="_blank" rel="noopener" class="notice-link">
-            IP查詢助手
-          </a>
-          查詢到的數字，並非教學中的192.168.0.9
-        </span>
-      </MediaCard>
-
-      <MediaCard
-        image={createShortcut}
-        alt="在桌面建立萬試通捷徑的畫面"
-        caption="在桌面建立萬試通捷徑"
-        href="https://youtu.be/tdnXiauZfRU"
-      >
-        <ol class="text-items">
-          <li>進入 Study123 &gt; Release</li>
-          <li>找到 StudyCheckVersionII.exe 並「右鍵」點擊 選擇「傳送到」&gt;「桌面(建立捷徑)」</li>
-          <li>即可使用萬試通</li>
-        </ol>
-      </MediaCard>
-    </div>
-  </SectionCard>
-
-  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
-
-  <SectionCard id="step5">
-    <div class="title">Step 5 補教系統 - 新增/檢視 學員帳號</div>
-    <div class="ntroduce">
-      請您先依照Step3確認您的NAS IP ( 若已經知道您的IP即可略過確認IP的步驟 )
-      <a class="ntroduce-link" href="#step3">Step3 確認您的 Study123 NAS IP</a>
-    </div>
-    <div class="imgItems">
-      <MediaCard
-        image={loginSystem}
-        alt="登入補教系統的畫面"
-        caption="登入補教系統"
-        href="https://youtu.be/bogJYDmVshI"
-      >
-        <ol class="text-items">
-          <li>將您的NAS IP輸入至瀏覽器中並在最後加上「:8002」，例如 192.168.0.9:8002</li>
-          <li>登入補教系統 (帳號密碼您若忘記請與資訊部人員索取)</li>
-        </ol>
-      </MediaCard>
-
-      <MediaCard
-        image={addAccount}
-        alt="補教系統新增學員帳號的畫面"
-        caption="新增 - 學員帳號"
-        href="https://youtu.be/f3KObkTL-RU"
-      >
-        <ol class="text-items">
-          <li>點選左上角「人員管理」 &gt; 「學員人員管理」</li>
-          <li>滾輪滑至右面最底部，找到「新增學生帳號」並點擊</li>
-          <li>所有欄位皆須填入相應要求的內容</li>
-          <li>「行動電話」為您登入萬試通的密碼，請勿輸入超過10位數字 ( 建議您使用十個 1 )</li>
-        </ol>
-        <br />
-        <span class="notice">
-          特別注意：「生日」欄位預設值1994 5 15不代表已填入，您需要再次填入您自己設定的生日
-        </span>
-      </MediaCard>
-
-      <MediaCard
-        image={viewAccount}
-        alt="補教系統檢視學員帳號的畫面"
-        caption="檢視 - 學員帳號"
-        href="https://youtu.be/d1ZrSxhL6lE"
-      >
-        <ol class="text-items">
-          <li>點選左上角「人員管理」 &gt; 「學員人員管理」</li>
-          <li>找到您需要登入的帳號，例如編號50號</li>
-          <li>點選該帳號欄位右側的「編輯資訊」進入編輯頁面</li>
-          <li>「行動電話」欄位則代表該帳號的密碼</li>
-        </ol>
-      </MediaCard>
-    </div>
-  </SectionCard>
-
-  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
-
-  <SectionCard id="overlist01">
-    <div class="ntroduce">避免資料庫中途因斷電導致損毀</div>
-    <div class="ntroduce">
-      請先下載 " IP找尋助手 "
-      <LinkButton href={synologyAssistantUrl} external>
-        IP找尋助手 ( Synology Assistant_檔案大小: 10.2MB ) 下載
-      </LinkButton>
-    </div>
-    <div class="imgItems">
-      <MediaCard
-        image={ipSearch}
-        alt="使用 Synology Assistant 搜尋 NAS IP 的畫面"
-        caption="使用Assistant找尋您的IP"
-        href="https://youtu.be/aqv1bY7lNnI"
-      >
-        <ol class="text-items">
-          <li>打開Synology Assistant</li>
-          <li>搜尋找到NAS主機名稱為「Study123」的NAS IP</li>
-        </ol>
-      </MediaCard>
-      <MediaCard
-        image={enableContainer}
-        alt="關閉 NAS 管理系統中容器的畫面"
-        caption="關閉NAS管理系統中的容器"
-        href="https://youtu.be/sFu5Ga1GgTY"
-      >
-        <ol class="text-items">
-          <li>將您的NAS IP輸入到瀏覽器中</li>
-          <li>登入NAS控制頁面(帳號密碼若忘記請與資訊部索取)</li>
-          <li>進入docker&gt;容器&gt;關閉名為hls-ubuntu容器</li>
-          <li>確保名為hls-ubuntu容器開關呈現灰色</li>
-        </ol>
-        <br />
-        <span class="notice">
-          特別注意：因為synology公司NAS系統更新的關係，有可能您的docker會改為Container Manager
-        </span>
-      </MediaCard>
-      <div class="img-item">
-        <p>
-          <img
-            src={powerOffMedia}
-            alt="長按 NAS 電源鍵關機的動畫示意"
-            width="540"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="title">關機</span>
-        </p>
-        <ol class="text-items">
-          <li>請確認您已經關閉容器</li>
-          <li>長按電源鍵大約10~15秒左右直至燈號熄滅</li>
-          <li>確認所有燈號皆已熄滅</li>
-        </ol>
+    <section id="step1" class="step glass" data-step aria-labelledby="step1-title">
+      <header class="step__head">
+        <h2 id="step1-title" class="step__title">
+          <span class="step__tag">Step 1</span>確認電力
+        </h2>
+        <p class="step__desc">請前往機房請確認您的電力狀態以及插座是否穩妥 (已正常可跳過)</p>
+      </header>
+      <div class="step__body">
+        <p class="step__text">您可以確認當前區域的目前供電狀態以及停電公告</p>
+        <div class="step__actions">
+          <LinkButton href={powerUrl} external icon="bx-world">台灣電力公司供電查詢</LinkButton>
+        </div>
       </div>
-    </div>
-  </SectionCard>
+      <StepPager {...pagers.step1} />
+    </section>
+
+    <section id="step2" class="step glass" data-step aria-labelledby="step2-title">
+      <header class="step__head">
+        <h2 id="step2-title" class="step__title">
+          <span class="step__tag">Step 2</span>NAS 開機
+        </h2>
+        <p class="step__desc">按下主機開機鍵並等待 10 秒正常開機</p>
+      </header>
+      <div class="step__body">
+        <p class="step__text">確認 disk 燈號以及 lan 網孔的燈號皆呈現綠色閃爍</p>
+        <div class="media-grid">
+          <MediaCard image={powerOn} alt="NAS 主機開機鍵位置示意圖" caption="開機">
+            <ol class="step-list">
+              <li>按下開機鍵並等待10~20秒左右</li>
+            </ol>
+          </MediaCard>
+          <MediaCard image={ledNormal} alt="NAS 燈號正常閃爍示意圖" caption="確認燈號">
+            <ol class="step-list">
+              <li>聽到嗶聲</li>
+              <li>STATUS, LAN1/LAN2, DISK1, DISK2 都有亮起綠色燈號，代表已正常開機</li>
+            </ol>
+          </MediaCard>
+        </div>
+      </div>
+      <StepPager {...pagers.step2} />
+    </section>
+
+    <section id="step3" class="step glass" data-step aria-labelledby="step3-title">
+      <header class="step__head">
+        <h2 id="step3-title" class="step__title">
+          <span class="step__tag">Step 3</span>開啟容器
+        </h2>
+        <p class="step__desc">查詢館內 IP &amp; 容器開關</p>
+      </header>
+      <div class="step__body">
+        <div class="step__links">
+          <p class="step__text">請先下載「IP 找尋助手」</p>
+          <LinkButton href={synologyAssistantUrl} external icon="bx-download">
+            IP找尋助手 ( Synology Assistant_檔案大小: 10.2MB ) 下載
+          </LinkButton>
+          <p class="step__text">或者是您也可以直接觀看「教學影片」</p>
+          <LinkButton href="https://youtu.be/IXfPnnFkWYo" external icon="bx-play-circle">
+            NAS系統開容器 教學影片
+          </LinkButton>
+        </div>
+        <div class="media-grid">
+          <MediaCard
+            image={ipSearch}
+            alt="使用 Synology Assistant 搜尋 NAS IP 的畫面"
+            caption="使用Assistant找尋您的IP"
+            href="https://youtu.be/aqv1bY7lNnI"
+          >
+            <ol class="step-list">
+              <li>打開Synology Assistant</li>
+              <li>搜尋找到NAS主機名稱為「Study123」的NAS IP</li>
+            </ol>
+          </MediaCard>
+          <MediaCard
+            image={enableContainer}
+            alt="開啟 NAS 管理系統中容器的畫面"
+            caption="開啟NAS管理系統中的容器"
+            href="https://youtu.be/sFu5Ga1GgTY"
+          >
+            <ol class="step-list">
+              <li>將您的NAS IP輸入到瀏覽器中</li>
+              <li>登入NAS控制頁面(帳號密碼若忘記請與資訊部索取)</li>
+              <li>進入docker&gt;容器&gt;開啟名為hls-ubuntu容器</li>
+            </ol>
+            <Callout>
+              特別注意：因為synology公司NAS系統更新的關係，有可能您的docker會改為Container Manager
+            </Callout>
+          </MediaCard>
+        </div>
+      </div>
+      <StepPager {...pagers.step3} />
+    </section>
+
+    <section id="step4" class="step glass" data-step aria-labelledby="step4-title">
+      <header class="step__head">
+        <h2 id="step4-title" class="step__title">
+          <span class="step__tag">Step 4</span>萬試通軟體
+        </h2>
+        <p class="step__desc">安裝/重裝軟體</p>
+      </header>
+      <div class="step__body">
+        <div class="step__tip">
+          <Callout tone="info">
+            若是場館有隨身碟，可以直接複製正常電腦的 study123 資料夾到異常的電腦，這樣是最快速方便的方式
+          </Callout>
+        </div>
+        <div class="step__links">
+          <p class="step__text">請先下載「Study123 暫時性解決方案 壓縮包」</p>
+          <LinkButton href="http://gofile.me/5XgKF/UcclNmqZN" external icon="bx-download">
+            Study123暫時性解決方案 壓縮包 ( Study123暫時性解決方案_檔案大小: 809MB ) 下載
+          </LinkButton>
+          <LinkButton href="https://tw.bandisoft.com/bandizip/" external icon="bx-download">
+            免費好用的解壓縮工具 ( BandZip_檔案大小: 6.89MB ) 下載
+          </LinkButton>
+          <p class="step__text">或者是您也可以直接觀看「教學影片」</p>
+          <LinkButton href="https://youtu.be/fMbDeselCko" external icon="bx-play-circle">
+            學習王安裝/重裝軟體 教學影片
+          </LinkButton>
+        </div>
+        <div class="media-grid">
+          <MediaCard
+            image={extract}
+            alt="解壓縮 Study123 壓縮包的畫面"
+            caption="解壓縮軟體包"
+            href="https://youtu.be/dHpuw9ItrlE"
+          >
+            <ol class="step-list">
+              <li>將下載下來的Study123壓縮包雙擊點開</li>
+              <li>將Study123資料夾拖曳至桌面</li>
+              <li>等待解壓縮</li>
+            </ol>
+          </MediaCard>
+          <MediaCard
+            image={configIp}
+            alt="修改 config.txt 中 NAS IP 的畫面"
+            caption="修改config.txt的IP"
+            href="https://youtu.be/0OebNx3xZYw"
+          >
+            <ol class="step-list">
+              <li>進入 Study123 &gt; Resorce &gt; config.txt 雙擊點開</li>
+              <li>將您NAS的IP輸入影片中的範圍</li>
+              <li>儲存並離開config.txt</li>
+            </ol>
+            <Callout>
+              特別注意：您的NAS IP 為您在 <a
+                class="notice-link text-link"
+                href={synologyAssistantUrl}
+                target="_blank"
+                rel="noopener">IP查詢助手<span class="sr-only">（另開新視窗）</span></a
+              > 查詢到的數字，並非教學中的192.168.0.9
+            </Callout>
+          </MediaCard>
+          <MediaCard
+            image={createShortcut}
+            alt="在桌面建立萬試通捷徑的畫面"
+            caption="在桌面建立萬試通捷徑"
+            href="https://youtu.be/tdnXiauZfRU"
+          >
+            <ol class="step-list">
+              <li>進入 Study123 &gt; Release</li>
+              <li>找到 StudyCheckVersionII.exe 並「右鍵」點擊 選擇「傳送到」&gt;「桌面(建立捷徑)」</li>
+              <li>即可使用萬試通</li>
+            </ol>
+          </MediaCard>
+        </div>
+      </div>
+      <StepPager {...pagers.step4} />
+    </section>
+
+    <section id="step5" class="step glass" data-step aria-labelledby="step5-title">
+      <header class="step__head">
+        <h2 id="step5-title" class="step__title">
+          <span class="step__tag">Step 5</span>補教系統
+        </h2>
+        <p class="step__desc">新增/檢視 學員帳號</p>
+      </header>
+      <div class="step__body">
+        <p class="step__text">
+          請您先依照 Step 3 確認您的 NAS IP ( 若已經知道您的 IP 即可略過確認 IP 的步驟 )
+        </p>
+        <div class="step__actions">
+          <LinkButton href="#step3" icon="bx-link">Step3 確認您的 Study123 NAS IP</LinkButton>
+        </div>
+        <div class="media-grid">
+          <MediaCard
+            image={loginSystem}
+            alt="登入補教系統的畫面"
+            caption="登入補教系統"
+            href="https://youtu.be/bogJYDmVshI"
+          >
+            <ol class="step-list">
+              <li>將您的NAS IP輸入至瀏覽器中並在最後加上「:8002」，例如 192.168.0.9:8002</li>
+              <li>登入補教系統 (帳號密碼您若忘記請與資訊部人員索取)</li>
+            </ol>
+          </MediaCard>
+          <MediaCard
+            image={addAccount}
+            alt="補教系統新增學員帳號的畫面"
+            caption="新增 - 學員帳號"
+            href="https://youtu.be/f3KObkTL-RU"
+          >
+            <ol class="step-list">
+              <li>點選左上角「人員管理」 &gt; 「學員人員管理」</li>
+              <li>滾輪滑至右面最底部，找到「新增學生帳號」並點擊</li>
+              <li>所有欄位皆須填入相應要求的內容</li>
+              <li>「行動電話」為您登入萬試通的密碼，請勿輸入超過10位數字 ( 建議您使用十個 1 )</li>
+            </ol>
+            <Callout>
+              特別注意：「生日」欄位預設值1994 5 15不代表已填入，您需要再次填入您自己設定的生日
+            </Callout>
+          </MediaCard>
+          <MediaCard
+            image={viewAccount}
+            alt="補教系統檢視學員帳號的畫面"
+            caption="檢視 - 學員帳號"
+            href="https://youtu.be/d1ZrSxhL6lE"
+          >
+            <ol class="step-list">
+              <li>點選左上角「人員管理」 &gt; 「學員人員管理」</li>
+              <li>找到您需要登入的帳號，例如編號50號</li>
+              <li>點選該帳號欄位右側的「編輯資訊」進入編輯頁面</li>
+              <li>「行動電話」欄位則代表該帳號的密碼</li>
+            </ol>
+          </MediaCard>
+        </div>
+      </div>
+      <StepPager {...pagers.step5} />
+    </section>
+
+    <section id="overlist01" class="step glass" data-step aria-labelledby="overlist01-title">
+      <header class="step__head">
+        <h2 id="overlist01-title" class="step__title">
+          <span class="step__tag step__tag--alert">停電應變</span>停電前的 NAS 關機
+        </h2>
+        <p class="step__desc">避免資料庫中途因斷電導致損毀</p>
+      </header>
+      <div class="step__body">
+        <div class="step__links">
+          <p class="step__text">請先下載「IP 找尋助手」</p>
+          <LinkButton href={synologyAssistantUrl} external icon="bx-download">
+            IP找尋助手 ( Synology Assistant_檔案大小: 10.2MB ) 下載
+          </LinkButton>
+        </div>
+        <div class="media-grid">
+          <MediaCard
+            image={ipSearch}
+            alt="使用 Synology Assistant 搜尋 NAS IP 的畫面"
+            caption="使用Assistant找尋您的IP"
+            href="https://youtu.be/aqv1bY7lNnI"
+          >
+            <ol class="step-list">
+              <li>打開Synology Assistant</li>
+              <li>搜尋找到NAS主機名稱為「Study123」的NAS IP</li>
+            </ol>
+          </MediaCard>
+          <MediaCard
+            image={enableContainer}
+            alt="關閉 NAS 管理系統中容器的畫面"
+            caption="關閉NAS管理系統中的容器"
+            href="https://youtu.be/sFu5Ga1GgTY"
+          >
+            <ol class="step-list">
+              <li>將您的NAS IP輸入到瀏覽器中</li>
+              <li>登入NAS控制頁面(帳號密碼若忘記請與資訊部索取)</li>
+              <li>進入docker&gt;容器&gt;關閉名為hls-ubuntu容器</li>
+              <li>確保名為hls-ubuntu容器開關呈現灰色</li>
+            </ol>
+            <Callout>
+              特別注意：因為synology公司NAS系統更新的關係，有可能您的docker會改為Container Manager
+            </Callout>
+          </MediaCard>
+          <figure class="media-card">
+            <button
+              class="media-zoom"
+              type="button"
+              data-zoom
+              data-caption="關機"
+              aria-label="放大檢視動畫：關機"
+            >
+              <img
+                src={powerOffMedia}
+                alt="長按 NAS 電源鍵關機的動畫示意"
+                width="540"
+                height="540"
+                loading="lazy"
+                decoding="async"
+                class="media-zoom__img"
+              />
+              <span class="media-zoom__hint" aria-hidden="true">
+                <i class="bx bx-zoom-in"></i>
+                點擊放大
+              </span>
+            </button>
+            <figcaption class="media-caption">
+              <span class="media-caption__text">關機</span>
+            </figcaption>
+            <div class="media-body">
+              <ol class="step-list">
+                <li>請確認您已經關閉容器</li>
+                <li>長按電源鍵大約10~15秒左右直至燈號熄滅</li>
+                <li>確認所有燈號皆已熄滅</li>
+              </ol>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <StepPager {...pagers.overlist01} />
+    </section>
+  </main>
 
   <SiteFooter />
+
+  <dialog id="image-zoom-dialog" class="image-dialog glass" aria-labelledby="image-zoom-caption">
+    <div class="image-dialog__bar">
+      <p id="image-zoom-caption" class="image-dialog__caption"></p>
+      <button id="image-zoom-close" class="image-dialog__close" type="button" aria-label="關閉放大檢視">
+        <i class="bx bx-x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="image-dialog__frame">
+      <img id="image-zoom-img" alt="" />
+    </div>
+  </dialog>
+
+  <script>
+    import '../scripts/stepNav.js';
+    import '../scripts/imageZoom.js';
+  </script>
 </Layout>

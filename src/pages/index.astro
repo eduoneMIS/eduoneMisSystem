@@ -2,13 +2,144 @@
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import ActionCard from '../components/ActionCard.astro';
-import '../styles/index.css';
 import { withBase } from '../utils/url';
+import '../styles/index.css';
 
 const studyUrl = withBase('category_Study123.html');
-const driveUrl =
-  'https://drive.google.com/file/d/11AC6z626otxyhcT71klO05AxS31Sp3ds/view?usp=sharing';
+const assistantUrl = withBase('assistant.html');
+const lineUrl = 'https://lin.ee/pdUoyF2';
+
+const flowSteps = [
+  { href: `${studyUrl}#step1`, title: '確認電力', desc: '機房供電與插座' },
+  { href: `${studyUrl}#step2`, title: 'NAS 開機', desc: '按下開機鍵並確認燈號' },
+  { href: `${studyUrl}#step3`, title: '取得 NAS IP 與容器', desc: '查詢 IP、開啟容器' },
+  { href: `${studyUrl}#step4`, title: '安裝 Study123 與 IP', desc: '重裝軟體、修改 config.txt' },
+  { href: `${studyUrl}#step5`, title: '補教系統與帳號', desc: '登入系統、新增或檢視學員' },
+];
+
+const tutorials = [
+  {
+    href: `${studyUrl}#step2`,
+    icon: 'bx-power-off',
+    title: 'NAS 主機開機',
+    description: '您必須將 NAS 主機開機才能使用學習王',
+    keywords: 'NAS 主機開機 電源 開機 power 燈號 無法開機 step2',
+  },
+  {
+    href: `${studyUrl}#step3`,
+    icon: 'bx-link',
+    title: '獲取 NAS IP',
+    description: '確認您的 NAS IP 進行萬試通設定',
+    keywords: '獲取 NAS IP 查詢 位址 Synology Assistant 網路 step3',
+  },
+  {
+    href: `${studyUrl}#step3`,
+    icon: 'bxl-docker',
+    title: '容器開啟或關閉',
+    description: '開啟容器，萬試通才有資料庫能儲存學生帳號以及抓取學習王影片',
+    keywords: '容器 開啟 關閉 docker Container Manager hls-ubuntu 停電 step3',
+  },
+  {
+    href: `${studyUrl}#step5`,
+    icon: 'bx-food-menu',
+    title: '進入補教系統',
+    description: '進入補教系統新增或檢視學員帳號',
+    keywords: '進入 補教系統 8002 學員 帳號 登入 step5',
+  },
+  {
+    href: `${studyUrl}#step5`,
+    icon: 'bx-user',
+    title: '新增學員帳號',
+    description: '新增學生帳號用來登入萬試通系統',
+    keywords: '新增 學員 學生 帳號 密碼 行動電話 人員管理 step5',
+  },
+  {
+    href: `${studyUrl}#step4`,
+    icon: 'bx-download',
+    title: '重新安裝新軟體',
+    description: '當您的軟體被學生刪除，或少數幾台電腦無法使用時可以透過該教學進行重新安裝',
+    keywords: '重新安裝 新軟體 安裝 重裝 Study123 下載 解壓縮 step4',
+  },
+  {
+    href: `${studyUrl}#step4`,
+    icon: 'bx-info-circle',
+    title: 'config.txt 的 IP 更換',
+    description: '您的萬試通下載下來之後沒有改這邊的 IP 依然無法正常登入',
+    keywords: 'config.txt config IP 更換 修改 設定 step4',
+  },
+  {
+    href: `${studyUrl}#overlist01`,
+    icon: 'bx-power-off',
+    title: '停電前的 NAS 關機',
+    description: '當您收到停電通知，您務必關閉 NAS 主機避免資料庫損毀',
+    keywords: '停電 NAS 關機 關閉 電源 長按 資料庫 斷電 overlist01',
+  },
+];
+
+const quickLinks = [
+  {
+    href: `${assistantUrl}#/checkPowerStatus`,
+    icon: 'bxs-traffic-barrier',
+    title: '停電相關問題',
+    desc: '停電前關機、供電異常',
+  },
+  {
+    href: `${assistantUrl}#/handleSoftwareLoginFailure`,
+    icon: 'bx-log-in',
+    title: '學習王無法使用',
+    desc: '無法登入萬試通',
+  },
+  {
+    href: `${studyUrl}#step3`,
+    icon: 'bx-link',
+    title: '取得 NAS IP',
+    desc: '使用 Synology Assistant 查詢',
+  },
+  {
+    href: `${studyUrl}#overlist01`,
+    icon: 'bx-power-off',
+    title: '停電前 NAS 關機',
+    desc: '避免資料庫因斷電損毀',
+  },
+];
+
+const remoteLinks = [
+  {
+    href: lineUrl,
+    icon: 'bx-message-dots',
+    title: '愛學館官方 LINE@',
+    desc: '加入官方 LINE@，由資訊部協助排除問題',
+    badge: '官方',
+    featured: true,
+  },
+  {
+    href: 'https://www.study123.com.tw/ec99/rwd1018/category-classroom.asp?category_id=99',
+    icon: 'bx-desktop',
+    title: '學習王 TeamViewer',
+    desc: '提供學習王工程師遠端協助您除錯',
+  },
+  {
+    href: 'https://anydesk.com/zh-tw',
+    icon: 'bx-share-alt',
+    title: '金鑫 AnyDesk',
+    desc: '提供金鑫資訊部遠端協助您除錯',
+  },
+];
+
+const otherLinks = [
+  {
+    href: 'https://www.youtube.com/watch?v=UgidvSCM-yM&list=PLNZuxJX9ahhq5ulW13Eklw2n-J8F_w41Z&index=2&ab_channel=%E9%87%91%E9%91%ABMIS%E8%B3%87%E8%A8%8A%E9%83%A8',
+    icon: 'bx-desktop',
+    title: 'Windows 10 檢視方式',
+    desc: '當您需要了解電腦規格的時候的確認步驟',
+  },
+  {
+    href: 'https://www.youtube.com/watch?v=Kxn2W3BakgM&list=PLNZuxJX9ahhq5ulW13Eklw2n-J8F_w41Z&index=3&ab_channel=%E9%87%91%E9%91%ABMIS%E8%B3%87%E8%A8%8A%E9%83%A8',
+    icon: 'bx-desktop',
+    title: 'Windows 11 檢視方式',
+    desc: '當您需要了解電腦規格的時候的確認步驟',
+  },
+];
 ---
 
 <Layout
@@ -18,129 +149,224 @@ const driveUrl =
   ogTitle="愛學館-官方技術支援"
   ogDescription="學習王快速除錯"
 >
-  <SiteHeader variant="home" title="技術支援首頁" />
+  <SiteHeader active="home" />
 
-  <div class="conponent">
-    <div class="title">學習王設定流程</div>
-    <div class="items">
-      <ActionCard
-        href={studyUrl}
-        icon="bx-cog"
-        title="設定流程"
-        description="所有學習王的設定流程"
+  <main id="main" class="page home">
+    <section class="hero glass" aria-labelledby="hero-title">
+      <svg class="hero__filter" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="liquid-glass" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="3" result="noise">
+            <animate
+              attributeName="baseFrequency"
+              dur="18s"
+              values="0.008 0.012;0.012 0.008;0.008 0.012"
+              repeatCount="indefinite"></animate>
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="24" xChannelSelector="R" yChannelSelector="G"
+          ></feDisplacementMap>
+        </filter>
+      </svg>
+      <span class="hero__aurora" aria-hidden="true">
+        <span class="hero__blob hero__blob--1"></span>
+        <span class="hero__blob hero__blob--2"></span>
+        <span class="hero__blob hero__blob--3"></span>
+      </span>
+      <span class="hero__sheen" aria-hidden="true"></span>
+
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__title-line">愛學館</span>
+          <span class="hero__title-line">技術支援中心</span>
+        </h1>
+        <p class="hero__lead">
+          學習王、NAS 主機與館內設備的設定、教學與疑難排解，都在這裡。不知道從哪一步開始？讓資訊助手用幾個問題帶你找到方向。
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={assistantUrl}>
+            <i class="bx bx-compass" aria-hidden="true"></i>
+            用資訊助手找問題
+          </a>
+          <a class="btn btn--glass" href={studyUrl}>
+            <i class="bx bx-cog" aria-hidden="true"></i>
+            查看完整設定流程
+          </a>
+        </div>
+        <p class="hero__meta">
+          <i class="bx bx-time" aria-hidden="true"></i>
+          客服時間：平日 9:30–21:00
+        </p>
+      </div>
+
+      <aside class="hero__quick" aria-label="熱門入口">
+        <p class="hero__quick-title">熱門入口</p>
+        <ul class="quick-list">
+          {
+            quickLinks.map((item) => (
+              <li>
+                <a href={item.href}>
+                  <span class="quick-icon" aria-hidden="true">
+                    <i class:list={['bx', item.icon]} />
+                  </span>
+                  <span class="quick-text">
+                    <strong>{item.title}</strong>
+                    <small>{item.desc}</small>
+                  </span>
+                  <i class="bx bx-chevron-right quick-arrow" aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </section>
+
+    <div class="search-dock glass" id="search-dock" hidden>
+      <label class="search-dock__label" for="tutorial-search">
+        <i class="bx bx-search" aria-hidden="true"></i>
+        <span class="sr-only">搜尋教學</span>
+      </label>
+      <input
+        id="tutorial-search"
+        class="search-dock__input"
+        type="search"
+        placeholder="搜尋教學：停電、NAS IP、容器…"
+        autocomplete="off"
+        spellcheck="false"
       />
+      <button id="search-clear" class="search-dock__clear" type="button" aria-label="清除搜尋" hidden>
+        <i class="bx bx-x" aria-hidden="true"></i>
+      </button>
+      <p class="search-dock__count" id="search-count" role="status" aria-live="polite">共 8 項教學</p>
     </div>
 
-    <div class="title">學習王 細項教學</div>
-    <div class="items">
-      <ActionCard
-        href={`${studyUrl}#step1`}
-        icon="bx-power-off"
-        title="NAS 主機開機"
-        description="您必須將NAS主開機才能使用學習王"
-      />
-      <ActionCard
-        href={`${studyUrl}#step3`}
-        icon="bx-link"
-        title="獲取NAS IP"
-        description="確認您的NAS IP進行萬試通設定"
-      />
-      <ActionCard
-        href={`${studyUrl}#step3`}
-        icon="bxl-docker"
-        title="容器開啟或關閉"
-        description="開啟容器萬事通才有資料庫能儲存學生帳號以及抓取學習王影片"
-      />
-      <ActionCard
-        href={`${studyUrl}#step5`}
-        icon="bx-food-menu"
-        title="進入補教系統"
-        description="進入補教系統新增或檢視學員帳號"
-      />
-      <ActionCard
-        href={`${studyUrl}#step5`}
-        icon="bx-user"
-        title="新增學員帳號"
-        description="新增學生帳號用來登入萬試通系統"
-      />
-      <ActionCard
-        href={`${studyUrl}#step4`}
-        icon="bx-download"
-        title="重新安裝新軟體"
-        description="當您的軟體被學生刪除，或少數幾台電腦無法使用時可以透過該教學進行重新安裝"
-      />
-      <ActionCard
-        href={`${studyUrl}#step4`}
-        icon="bx-info-circle"
-        title="config.txt 的IP更換"
-        description="您的萬試通下載下來之後沒有改這邊的IP依然無法正常登入"
-      />
-      <ActionCard
-        href={`${studyUrl}#overlist01`}
-        icon="bx-power-off"
-        title="停電前的NAS關機"
-        description="當您收到停電通知，您務必關閉NAS主機避免資料庫損毀"
-      />
-    </div>
+    <section class="panel glass" aria-labelledby="study-title">
+      <header class="panel__head">
+        <div>
+          <h2 id="study-title" class="panel__title">學習王設定與疑難排解</h2>
+          <p class="panel__lead">先看完整流程，或直接跳到你需要的那一步。</p>
+        </div>
+        <a class="btn btn--glass btn--sm" href={studyUrl}>
+          完整設定流程
+          <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+        </a>
+      </header>
 
-    <div class="title">愛學館 最低設備要求</div>
-    <div class="items">
-      <ActionCard
-        href={driveUrl}
-        external
-        icon="bx-desktop"
-        title="愛學館 - 最低 電腦設備規格"
-        description="當您需要採購電腦時 請點擊我"
-      />
-      <ActionCard
-        href={driveUrl}
-        external
-        icon="bx-planet"
-        title="愛學館 - 最低網路設備規格"
-        description="當您需要更動網路架構時 請點擊我"
-      />
-    </div>
-  </div>
+      <ol class="flow-steps" aria-label="學習王設定流程五個步驟">
+        {
+          flowSteps.map((step, index) => (
+            <li>
+              <a class="flow-step" href={step.href}>
+                <span class="flow-step__num" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span class="flow-step__body">
+                  <strong>{step.title}</strong>
+                  <small>{step.desc}</small>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
 
-  <div class="conponent">
-    <div class="title">客服遠端</div>
-    <div class="items">
-      <ActionCard
-        href="https://www.study123.com.tw/ec99/rwd1018/category-classroom.asp?category_id=99"
-        external
-        icon="bx-share-alt"
-        title="學習王 TeamViewr"
-        description="提供學習王工程師遠端協助您除錯"
-      />
-      <ActionCard
-        href="https://anydesk.com/zh-tw"
-        external
-        icon="bx-share-alt"
-        title="金鑫 AnyDesk"
-        description="提供金鑫資訊部遠端協助您除錯"
-      />
-    </div>
-  </div>
+      <div class="tutorial-block">
+        <h3 class="sub-title">細項教學</h3>
+        <div class="tutorial-grid" id="tutorial-list">
+          {
+            tutorials.map((item) => (
+              <a
+                class="tutorial-row"
+                href={item.href}
+                data-search={`${item.title} ${item.description} ${item.keywords}`}
+              >
+                <span class="tutorial-row__icon" aria-hidden="true">
+                  <i class:list={['bx', item.icon]} />
+                </span>
+                <span class="tutorial-row__text">
+                  <strong>{item.title}</strong>
+                  <span>{item.description}</span>
+                </span>
+                <i class="bx bx-chevron-right tutorial-row__arrow" aria-hidden="true" />
+              </a>
+            ))
+          }
+        </div>
+        <p class="search-empty" id="search-empty" hidden>
+          找不到符合的教學，換個關鍵字試試，或直接使用 <a class="text-link" href={assistantUrl}>資訊助手</a> 引導排查。
+        </p>
+      </div>
+    </section>
 
-  <div class="conponent">
-    <div class="title">其他</div>
-    <div class="items">
-      <ActionCard
-        href="https://www.youtube.com/watch?v=UgidvSCM-yM&list=PLNZuxJX9ahhq5ulW13Eklw2n-J8F_w41Z&index=2&ab_channel=%E9%87%91%E9%91%ABMIS%E8%B3%87%E8%A8%8A%E9%83%A8"
-        external
-        icon="bx-desktop"
-        title="windows10檢視方式"
-        description="當您需要了解電腦規格的時候的確認步驟"
-      />
-      <ActionCard
-        href="https://www.youtube.com/watch?v=Kxn2W3BakgM&list=PLNZuxJX9ahhq5ulW13Eklw2n-J8F_w41Z&index=3&ab_channel=%E9%87%91%E9%91%ABMIS%E8%B3%87%E8%A8%8A%E9%83%A8"
-        external
-        icon="bx-desktop"
-        title="windows11檢視方式"
-        description="當您需要了解電腦規格的時候的確認步驟"
-      />
+    <div class="home-grid">
+      <section class="panel glass" aria-labelledby="remote-title">
+        <header class="panel__head">
+          <div>
+            <h2 id="remote-title" class="panel__title">客服遠端</h2>
+            <p class="panel__lead">需要工程師協助時，可透過以下方式與我們聯繫。</p>
+          </div>
+        </header>
+        <ul class="link-tiles">
+          {
+            remoteLinks.map((item) => (
+              <li>
+                <a
+                  class:list={['link-tile', { 'link-tile--line': item.featured }]}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span class="link-tile__icon" aria-hidden="true">
+                    <i class:list={['bx', item.icon]} />
+                  </span>
+                  <span class="link-tile__body">
+                    <span class="link-tile__title">
+                      {item.title}
+                      {item.badge && <span class="link-tile__badge">{item.badge}</span>}
+                    </span>
+                    <span class="link-tile__desc">{item.desc}</span>
+                  </span>
+                  <i class="bx bx-link-external link-tile__ext" aria-hidden="true" />
+                  <span class="sr-only">（另開新視窗）</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="panel glass" aria-labelledby="other-title">
+        <header class="panel__head">
+          <div>
+            <h2 id="other-title" class="panel__title">其他教學</h2>
+            <p class="panel__lead">確認電腦規格時的操作方式。</p>
+          </div>
+        </header>
+        <ul class="link-tiles">
+          {
+            otherLinks.map((item) => (
+              <li>
+                <a class="link-tile" href={item.href} target="_blank" rel="noopener">
+                  <span class="link-tile__icon" aria-hidden="true">
+                    <i class:list={['bx', item.icon]} />
+                  </span>
+                  <span class="link-tile__body">
+                    <span class="link-tile__title">{item.title}</span>
+                    <span class="link-tile__desc">{item.desc}</span>
+                  </span>
+                  <i class="bx bx-link-external link-tile__ext" aria-hidden="true" />
+                  <span class="sr-only">（另開新視窗）</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
     </div>
-  </div>
+  </main>
 
   <SiteFooter />
+
+  <script>
+    import '../scripts/homeSearch.js';
+  </script>
 </Layout>

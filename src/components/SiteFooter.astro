@@ -7,8 +7,10 @@ const { tone = 'light' } = Astro.props;
 ---
 
 <footer class:list={['site-footer', { 'site-footer--muted': tone === 'muted' }]}>
+  <p class="site-footer__mark">愛學館 · 技術支援中心</p>
   <p class="company-footer">
     Copyright © 2024 EduOne Co.Ltd. All Rights Reserved.
-    <br />Design By EduOne MIS | Powered By Github
+    <br />
+    Design By EduOne MIS | Powered By Github
   </p>
 </footer>

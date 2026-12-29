@@ -1,37 +1,51 @@
-/* Boxicons subset — 只包含站內使用的圖示，來源 boxicons@2.1.4（MIT，見 LICENSE-Boxicons.txt） */
+/* Boxicons subset — 只收錄站內實際用到的圖示（來源 boxicons@2.1.4，MIT，見 LICENSE-Boxicons.txt） */
 @font-face {
   font-family: boxicons;
   font-weight: 400;
   font-style: normal;
   src: url('../assets/fonts/boxicons.woff2') format('woff2');
 }
+
 .bx{font-family:boxicons!important;font-weight:400;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;display:inline-block;text-transform:none;speak:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
 .bx-arrow-back:before{content:"\e9b4"}
 .bx-check:before{content:"\ea41"}
-.bx-chevrons-down:before{content:"\ea53"}
+.bx-chevron-right:before{content:"\ea50"}
 .bx-cog:before{content:"\ea6e"}
 .bx-compass:before{content:"\ea7f"}
+.bx-copy:before{content:"\ea84"}
 .bx-desktop:before{content:"\ea96"}
 .bx-download:before{content:"\eab9"}
 .bx-error:before{content:"\eac5"}
 .bx-food-menu:before{content:"\eae7"}
 .bx-group:before{content:"\eaff"}
 .bx-hdd:before{content:"\eb06"}
+.bx-history:before{content:"\eb10"}
+.bx-home:before{content:"\eb12"}
 .bx-info-circle:before{content:"\eb21"}
 .bx-like:before{content:"\eb39"}
 .bx-link:before{content:"\eb3c"}
+.bx-link-external:before{content:"\eb3e"}
 .bx-log-in:before{content:"\eb4d"}
 .bx-message-dots:before{content:"\eb70"}
 .bx-planet:before{content:"\ebbc"}
+.bx-play-circle:before{content:"\ebbe"}
 .bx-power-off:before{content:"\ebc8"}
 .bx-receipt:before{content:"\ebd5"}
 .bx-reset:before{content:"\ebe0"}
+.bx-right-arrow-alt:before{content:"\ebe6"}
+.bx-search:before{content:"\ebf7"}
 .bx-share-alt:before{content:"\ec03"}
 .bx-shield-quarter:before{content:"\ec08"}
+.bx-time:before{content:"\ec45"}
 .bx-toggle-left:before{content:"\ec49"}
 .bx-toggle-right:before{content:"\ec4a"}
+.bx-up-arrow-alt:before{content:"\ec5d"}
 .bx-user:before{content:"\ec63"}
 .bx-user-circle:before{content:"\ec65"}
+.bx-world:before{content:"\ec8b"}
+.bx-x:before{content:"\ec8d"}
+.bx-zoom-in:before{content:"\ec90"}
 .bxl-docker:before{content:"\e928"}
 .bxs-error-circle:before{content:"\eda4"}
 .bxs-no-entry:before{content:"\ee57"}
