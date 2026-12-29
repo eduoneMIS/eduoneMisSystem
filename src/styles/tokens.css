@@ -1,0 +1,14 @@
+:root {
+  --color-primary: #0f4c81;
+  --color-surface: aliceblue;
+  --color-accent: #f7bb01;
+  --color-text-muted: #526d82;
+  --color-white: #fff;
+  --radius-card: 15px;
+  --radius-control: 10px;
+  --shadow-elevated: 0 0 50px -10px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 0 10px 1px rgba(0, 0, 0, 0.5);
+  --font-family-base: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --transition-base: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}

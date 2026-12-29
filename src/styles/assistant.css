@@ -1,0 +1,239 @@
+/* 資訊助手 */
+
+h1,
+h2,
+h3 {
+  font-size: 20px;
+}
+
+a {
+  color: var(--color-primary);
+  margin: auto 5px;
+  padding: 10px;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+}
+
+i {
+  font-size: 30px;
+}
+
+html,
+body {
+  align-items: center;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.group-box {
+  flex: 1;
+  align-items: center;
+  margin: auto;
+}
+
+.area {
+  width: 75%;
+  background-color: var(--color-surface);
+  padding: 20px;
+  margin: auto;
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+  align-items: center;
+  color: var(--color-primary);
+  text-align: center;
+  box-shadow: var(--shadow-elevated);
+}
+
+.area .big-title {
+  margin: 0 auto 20px auto;
+  display: block;
+}
+
+.area .big-title .title-text {
+  font-size: 25px;
+}
+
+.qustion {
+  justify-content: space-between;
+  align-items: center;
+  margin: auto;
+  display: flex;
+}
+
+.prompt-message {
+  margin: auto;
+  font-size: 20px;
+}
+
+.choose {
+  display: block;
+  height: 100px;
+  flex: 1;
+  margin: auto 10px;
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  font-size: 20px;
+  color: var(--color-primary);
+}
+
+.choose .btn-label,
+.choose i {
+  margin: auto;
+}
+
+.choose:hover,
+.menu-bar button:hover {
+  background-color: var(--color-accent);
+  transition: 0.05s ease-in-out;
+  box-shadow: var(--shadow-elevated);
+}
+
+.memo {
+  border-radius: var(--radius-control);
+  padding: 30px;
+  line-height: 30px;
+  background-color: var(--color-primary);
+  margin: 20px 10px;
+  margin-bottom: 0px;
+  color: var(--color-surface);
+}
+
+.memo .note {
+  color: var(--color-accent);
+  font-size: 20px;
+  font-weight: bold;
+  padding: 10px;
+}
+
+.memo .note a {
+  margin: 10px 5px;
+}
+
+.memo .note a:hover {
+  background-color: var(--color-primary);
+  transition: 0.05s ease-in-out;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-elevated);
+}
+
+.menu-bar {
+  width: 75%;
+  margin: auto;
+  padding: 10px 20px;
+  display: flex;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  box-shadow: var(--shadow-elevated);
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-bar img {
+  width: 70px;
+}
+
+.menu-bar button {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border: 3px solid var(--color-surface);
+  border-radius: var(--radius-control);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  align-items: center;
+  text-align: center;
+}
+
+.menu-bar i {
+  margin-right: 10px;
+  font-size: 25px;
+}
+
+.menu-bar .btn-label {
+  font-size: 15px;
+}
+
+.buttonArea {
+  display: flex;
+}
+
+.buttonArea button {
+  margin: auto 0 auto 20px;
+  padding: 5px 10px;
+  font-size: 15px;
+}
+
+.buttonArea button i {
+  margin: auto 10px auto 0;
+  align-items: center;
+}
+
+button {
+  cursor: pointer;
+}
+
+.qustion .prompt-message {
+  font-size: 20px;
+}
+
+@media (max-width: 812px) {
+  .menu-bar button,
+  .qustion button {
+    border: 2px solid;
+    font-size: 15px;
+  }
+
+  .menu-bar {
+    padding: 5px 20px;
+  }
+
+  .menu-bar img {
+    width: 50px;
+  }
+
+  .area .big-title .title-text {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .memo .note,
+  .memo #note {
+    font-size: 15px;
+  }
+
+  .memo {
+    padding: 12px;
+    margin: 20px 3px 0 3px;
+  }
+
+  .buttonArea .btn-label {
+    font-size: 15px;
+  }
+
+  .choose {
+    margin: 0 3px;
+  }
+
+  .qustion .prompt-message {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 440px) {
+  .buttonArea button i {
+    display: none;
+  }
+}
+
+@media (max-width: 944px) {
+  a {
+    display: block;
+  }
+}

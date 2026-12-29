@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/media/im-logo.png';
+import { base } from '../utils/url';
+
+interface Props {
+  variant?: 'home' | 'page';
+  title?: string;
+}
+
+const { variant = 'home', title = '' } = Astro.props;
+---
+
+{
+  variant === 'home' ? (
+    <div class="title-bar">
+      <div class="name-area">
+        <Image src={logo} alt="愛學館 logo" class="logo" loading="eager" />
+        <h3 class="page-title"> {title}</h3>
+      </div>
+      <footer class="footer-bar">
+        <a href={`${base}assistant.html`}>
+          <i class="bx bx-compass" aria-hidden="true" />
+          資訊助手
+        </a>
+        <a href="https://hackmd.io/@eduone-imstudy-MIS/rJHyKhJ6s" target="_blank" rel="noopener">
+          <i class="bx bx-receipt" aria-hidden="true" />
+          回到舊版
+        </a>
+      </footer>
+    </div>
+  ) : (
+    <div class="title-bar">
+      <a href={base} aria-label="返回技術支援首頁">
+        <i class="bx bx-arrow-back" aria-hidden="true" />
+      </a>
+      <h3 class="page-title">{title}</h3>
+    </div>
+  )
+}

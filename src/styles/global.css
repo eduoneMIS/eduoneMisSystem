@@ -1,0 +1,64 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family-base);
+}
+
+html,
+body {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+button,
+.item-card {
+  transition: var(--transition-base);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.conponent {
+  background-color: var(--color-surface);
+  padding: 20px;
+  border-radius: var(--radius-card);
+  margin: 20px;
+}
+
+.site-footer {
+  text-align: center;
+}
+
+.site-footer .company-footer {
+  color: var(--color-white);
+  text-align: center;
+  align-items: center;
+  margin: 10px auto 20px auto;
+}
+
+.site-footer--muted .company-footer {
+  color: gray;
+  margin: 10px auto 0 auto;
+}
+
+@media (max-width: 812px) {
+  .site-footer .company-footer {
+    font-size: 12px;
+  }
+}

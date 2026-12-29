@@ -1,0 +1,39 @@
+---
+import '../styles/fonts.css';
+import '../styles/boxicons-subset.css';
+import '../styles/global.css';
+import { base } from '../utils/url';
+
+interface Props {
+  title: string;
+  description: string;
+  author: string;
+  ogTitle: string;
+  ogDescription: string;
+}
+
+const { title, description, author, ogTitle, ogDescription } = Astro.props;
+const ogImage = new URL(`${base}og-image.png`, Astro.site).href;
+---
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content={author} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <title>{title}</title>
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32x32.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}apple-touch-icon.png`} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

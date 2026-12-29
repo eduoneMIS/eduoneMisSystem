@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  caption: string;
+  href?: string;
+}
+
+const { image, alt, caption, href } = Astro.props;
+---
+
+<div class="img-item">
+  <p>
+    {
+      href ? (
+        <a href={href} target="_blank" rel="noopener" class="webp-Youtube-Link">
+          <Image src={image} alt={alt} loading="lazy" decoding="async" />
+        </a>
+      ) : (
+        <Image src={image} alt={alt} loading="lazy" decoding="async" />
+      )
+    }
+    <span class="title">{caption}</span>
+  </p>
+  <slot />
+</div>

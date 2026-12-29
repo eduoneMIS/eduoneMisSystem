@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import logo from '../assets/media/im-logo.png';
+import '../styles/assistant.css';
+---
+
+<Layout
+  title="金鑫愛學館技術支援 資訊助手"
+  description="愛學館-資訊助手"
+  author="學習王快速除錯引導"
+  ogTitle="愛學館-資訊助手"
+  ogDescription="學習王快速除錯引導"
+>
+  <div class="group-box">
+    <div class="menu-bar">
+      <Image src={logo} alt="愛學館 logo" loading="eager" />
+      <div class="buttonArea">
+        <button id="go-home" type="button">
+          <i class="bx bx-reset" aria-hidden="true"></i>
+          <span class="btn-label">重設問題</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="area">
+      <div class="big-title">
+        <i class="bx bx-message-dots" aria-hidden="true"></i>
+        <h2 class="title-text">您遇到什麼問題呢</h2>
+      </div>
+      <div class="qustion">
+        <button class="choose" id="checkPowerStatusBtn" type="button">
+          <i class="bx bxs-traffic-barrier" aria-hidden="true"></i>
+          <span class="btn-label">停電相關問題</span>
+        </button>
+        <button class="choose" id="handleSoftwareLoginFailureBtn" type="button">
+          <i class="bx bx-log-in" aria-hidden="true"></i>
+          <span class="btn-label">學習王無法使用</span>
+        </button>
+      </div>
+      <div class="memo">
+        <!-- 透過 app.js 新增問題 -->
+      </div>
+    </div>
+
+    <SiteFooter tone="muted" />
+  </div>
+
+  <script>
+    import '../scripts/assistantApp.js';
+  </script>
+</Layout>

@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ActionCard from '../components/ActionCard.astro';
+import '../styles/index.css';
+import { withBase } from '../utils/url';
+
+const studyUrl = withBase('category_Study123.html');
+const driveUrl =
+  'https://drive.google.com/file/d/11AC6z626otxyhcT71klO05AxS31Sp3ds/view?usp=sharing';
+---
+
+<Layout
+  title="金鑫教育愛學館 技術支援首頁"
+  description="愛學館-官方技術支援"
+  author="學習王快速除錯"
+  ogTitle="愛學館-官方技術支援"
+  ogDescription="學習王快速除錯"
+>
+  <SiteHeader variant="home" title="技術支援首頁" />
+
+  <div class="conponent">
+    <div class="title">學習王設定流程</div>
+    <div class="items">
+      <ActionCard
+        href={studyUrl}
+        icon="bx-cog"
+        title="設定流程"
+        description="所有學習王的設定流程"
+      />
+    </div>
+
+    <div class="title">學習王 細項教學</div>
+    <div class="items">
+      <ActionCard
+        href={`${studyUrl}#step1`}
+        icon="bx-power-off"
+        title="NAS 主機開機"
+        description="您必須將NAS主開機才能使用學習王"
+      />
+      <ActionCard
+        href={`${studyUrl}#step3`}
+        icon="bx-link"
+        title="獲取NAS IP"
+        description="確認您的NAS IP進行萬試通設定"
+      />
+      <ActionCard
+        href={`${studyUrl}#step3`}
+        icon="bxl-docker"
+        title="容器開啟或關閉"
+        description="開啟容器萬事通才有資料庫能儲存學生帳號以及抓取學習王影片"
+      />
+      <ActionCard
+        href={`${studyUrl}#step5`}
+        icon="bx-food-menu"
+        title="進入補教系統"
+        description="進入補教系統新增或檢視學員帳號"
+      />
+      <ActionCard
+        href={`${studyUrl}#step5`}
+        icon="bx-user"
+        title="新增學員帳號"
+        description="新增學生帳號用來登入萬試通系統"
+      />
+      <ActionCard
+        href={`${studyUrl}#step4`}
+        icon="bx-download"
+        title="重新安裝新軟體"
+        description="當您的軟體被學生刪除，或少數幾台電腦無法使用時可以透過該教學進行重新安裝"
+      />
+      <ActionCard
+        href={`${studyUrl}#step4`}
+        icon="bx-info-circle"
+        title="config.txt 的IP更換"
+        description="您的萬試通下載下來之後沒有改這邊的IP依然無法正常登入"
+      />
+      <ActionCard
+        href={`${studyUrl}#overlist01`}
+        icon="bx-power-off"
+        title="停電前的NAS關機"
+        description="當您收到停電通知，您務必關閉NAS主機避免資料庫損毀"
+      />
+    </div>
+
+    <div class="title">愛學館 最低設備要求</div>
+    <div class="items">
+      <ActionCard
+        href={driveUrl}
+        external
+        icon="bx-desktop"
+        title="愛學館 - 最低 電腦設備規格"
+        description="當您需要採購電腦時 請點擊我"
+      />
+      <ActionCard
+        href={driveUrl}
+        external
+        icon="bx-planet"
+        title="愛學館 - 最低網路設備規格"
+        description="當您需要更動網路架構時 請點擊我"
+      />
+    </div>
+  </div>
+
+  <div class="conponent">
+    <div class="title">客服遠端</div>
+    <div class="items">
+      <ActionCard
+        href="https://www.study123.com.tw/ec99/rwd1018/category-classroom.asp?category_id=99"
+        external
+        icon="bx-share-alt"
+        title="學習王 TeamViewr"
+        description="提供學習王工程師遠端協助您除錯"
+      />
+      <ActionCard
+        href="https://anydesk.com/zh-tw"
+        external
+        icon="bx-share-alt"
+        title="金鑫 AnyDesk"
+        description="提供金鑫資訊部遠端協助您除錯"
+      />
+    </div>
+  </div>
+
+  <div class="conponent">
+    <div class="title">其他</div>
+    <div class="items">
+      <ActionCard
+        href="https://www.youtube.com/watch?v=UgidvSCM-yM&list=PLNZuxJX9ahhq5ulW13Eklw2n-J8F_w41Z&index=2&ab_channel=%E9%87%91%E9%91%ABMIS%E8%B3%87%E8%A8%8A%E9%83%A8"
+        external
+        icon="bx-desktop"
+        title="windows10檢視方式"
+        description="當您需要了解電腦規格的時候的確認步驟"
+      />
+      <ActionCard
+        href="https://www.youtube.com/watch?v=Kxn2W3BakgM&list=PLNZuxJX9ahhq5ulW13Eklw2n-J8F_w41Z&index=3&ab_channel=%E9%87%91%E9%91%ABMIS%E8%B3%87%E8%A8%8A%E9%83%A8"
+        external
+        icon="bx-desktop"
+        title="windows11檢視方式"
+        description="當您需要了解電腦規格的時候的確認步驟"
+      />
+    </div>
+  </div>
+
+  <SiteFooter />
+</Layout>

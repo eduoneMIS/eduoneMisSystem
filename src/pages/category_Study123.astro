@@ -1,0 +1,306 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SectionCard from '../components/SectionCard.astro';
+import MediaCard from '../components/MediaCard.astro';
+import LinkButton from '../components/LinkButton.astro';
+import '../styles/category_Study123.css';
+import { withBase } from '../utils/url';
+
+import powerOn from '../assets/media/power-on.webp';
+import ledNormal from '../assets/media/led-normal.webp';
+import ipSearch from '../assets/media/ip-search.webp';
+import enableContainer from '../assets/media/enable-container.webp';
+import extract from '../assets/media/extract.webp';
+import configIp from '../assets/media/config-ip.webp';
+import createShortcut from '../assets/media/create-shortcut.webp';
+import loginSystem from '../assets/media/login-system.webp';
+import addAccount from '../assets/media/add-account.webp';
+import viewAccount from '../assets/media/view-account.webp';
+
+const powerOffMedia = withBase('media/power-off.webp');
+const powerUrl = 'https://nds.taipower.com.tw/ndsWeb/ndft112.aspx';
+const synologyAssistantUrl =
+  'https://global.synologydownload.com/download/Utility/Assistant/7.0.3-50049/Windows/synology-assistant-7.0.3-50049.exe?model=DS220%2B&bays=2&dsm_version=7.1.1&build_number=42962';
+---
+
+<Layout
+  title="金鑫教育愛學館 技術支援 NAS主機開關機"
+  description="愛學館-官方技術支援"
+  author="學習王快速除錯"
+  ogTitle="愛學館-官方技術支援"
+  ogDescription="學習王快速除錯"
+>
+  <SiteHeader variant="page" title="學習王設定流程" />
+
+  <SectionCard id="step1">
+    <div class="title">
+      Step 1 確認電力 - 請前往機房請確認您的電力狀態以及插座是否穩妥(已正常可跳過)
+    </div>
+    <div class="ntroduce">
+      您可以確認當前區域的目前供電狀態以及停電公告
+      <LinkButton href={powerUrl} external>台灣電力公司供電查詢</LinkButton>
+    </div>
+  </SectionCard>
+
+  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
+
+  <SectionCard id="step2">
+    <div class="title">Step 2 NAS開機 - 按下主機開機鍵並等待10秒正常開機</div>
+    <div class="ntroduce">確認disk燈號以及lan網孔的燈號皆呈現綠色閃爍</div>
+    <div class="imgItems">
+      <MediaCard
+        image={powerOn}
+        alt="NAS 主機開機鍵位置示意圖"
+        caption="開機"
+      >
+        <ol class="text-items">
+          <li>按下開機鍵並等待10~20秒左右</li>
+        </ol>
+      </MediaCard>
+      <MediaCard
+        image={ledNormal}
+        alt="NAS 燈號正常閃爍示意圖"
+        caption="確認燈號"
+      >
+        <ol class="text-items">
+          <li>聽到嗶聲</li>
+          <li>STATUS, LAN1/LAN2, DISK1, DISK2 都有亮起綠色燈號，代表已正常開機</li>
+        </ol>
+      </MediaCard>
+    </div>
+  </SectionCard>
+
+  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
+
+  <SectionCard id="step3">
+    <div class="title">Step 3 開啟容器 - 查詢館內IP&amp;容器開關</div>
+    <div class="ntroduce">
+      請先下載 " IP找尋助手 "
+      <LinkButton href={synologyAssistantUrl} external>
+        IP找尋助手 ( Synology Assistant_檔案大小: 10.2MB ) 下載
+      </LinkButton>
+    </div>
+    <div class="ntroduce">
+      或者是您也可以直接觀看 "教學影片"
+      <LinkButton href="https://youtu.be/IXfPnnFkWYo" external>NAS系統開容器 教學影片</LinkButton>
+    </div>
+    <div class="imgItems">
+      <MediaCard
+        image={ipSearch}
+        alt="使用 Synology Assistant 搜尋 NAS IP 的畫面"
+        caption="使用Assistant找尋您的IP"
+        href="https://youtu.be/aqv1bY7lNnI"
+      >
+        <ol class="text-items">
+          <li>打開Synology Assistant</li>
+          <li>搜尋找到NAS主機名稱為「Study123」的NAS IP</li>
+        </ol>
+      </MediaCard>
+      <MediaCard
+        image={enableContainer}
+        alt="開啟 NAS 管理系統中容器的畫面"
+        caption="開啟NAS管理系統中的容器"
+        href="https://youtu.be/sFu5Ga1GgTY"
+      >
+        <ol class="text-items">
+          <li>將您的NAS IP輸入到瀏覽器中</li>
+          <li>登入NAS控制頁面(帳號密碼若忘記請與資訊部索取)</li>
+          <li>進入docker&gt;容器&gt;開啟名為hls-ubuntu容器</li>
+        </ol>
+        <br />
+        <span class="notice">
+          特別注意：因為synology公司NAS系統更新的關係，有可能您的docker會改為Container Manager
+        </span>
+      </MediaCard>
+    </div>
+  </SectionCard>
+
+  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
+
+  <SectionCard id="step4">
+    <div class="title">Step 4 萬試通軟體 - 安裝/重裝軟體</div>
+    <div class="ntroduce ntroduce--center">
+      " 若是場館有隨身碟，可以直接複製正常電腦的study123資料夾到異常的電腦，這樣是最快速方便的方式 "
+    </div>
+    <div class="ntroduce">
+      請先下載 " Study123暫時性解決方案 壓縮包 "
+      <LinkButton href="http://gofile.me/5XgKF/UcclNmqZN" external>
+        Study123暫時性解決方案 壓縮包 ( Study123暫時性解決方案_檔案大小: 809MB ) 下載
+      </LinkButton>
+      <LinkButton href="https://tw.bandisoft.com/bandizip/" external>
+        免費好用的解壓縮工具 ( BandZip_檔案大小: 6.89MB ) 下載
+      </LinkButton>
+    </div>
+    <div class="ntroduce">
+      或者是您也可以直接觀看 "教學影片"
+      <LinkButton href="https://youtu.be/fMbDeselCko" external>學習王安裝/重裝軟體 教學影片</LinkButton>
+    </div>
+    <div class="imgItems">
+      <MediaCard
+        image={extract}
+        alt="解壓縮 Study123 壓縮包的畫面"
+        caption="解壓縮軟體包"
+        href="https://youtu.be/dHpuw9ItrlE"
+      >
+        <ol class="text-items">
+          <li>將下載下來的Study123壓縮包雙擊點開</li>
+          <li>將Study123資料夾拖曳至桌面</li>
+          <li>等待解壓縮</li>
+        </ol>
+      </MediaCard>
+
+      <MediaCard
+        image={configIp}
+        alt="修改 config.txt 中 NAS IP 的畫面"
+        caption="修改config.txt的IP"
+        href="https://youtu.be/0OebNx3xZYw"
+      >
+        <ol class="text-items">
+          <li>進入 Study123 &gt; Resorce &gt; config.txt 雙擊點開</li>
+          <li>將您NAS的IP輸入影片中的範圍</li>
+          <li>儲存並離開config.txt</li>
+        </ol>
+        <br />
+        <span class="notice">
+          特別注意：您的NAS IP 為您在
+          <a href={synologyAssistantUrl} target="_blank" rel="noopener" class="notice-link">
+            IP查詢助手
+          </a>
+          查詢到的數字，並非教學中的192.168.0.9
+        </span>
+      </MediaCard>
+
+      <MediaCard
+        image={createShortcut}
+        alt="在桌面建立萬試通捷徑的畫面"
+        caption="在桌面建立萬試通捷徑"
+        href="https://youtu.be/tdnXiauZfRU"
+      >
+        <ol class="text-items">
+          <li>進入 Study123 &gt; Release</li>
+          <li>找到 StudyCheckVersionII.exe 並「右鍵」點擊 選擇「傳送到」&gt;「桌面(建立捷徑)」</li>
+          <li>即可使用萬試通</li>
+        </ol>
+      </MediaCard>
+    </div>
+  </SectionCard>
+
+  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
+
+  <SectionCard id="step5">
+    <div class="title">Step 5 補教系統 - 新增/檢視 學員帳號</div>
+    <div class="ntroduce">
+      請您先依照Step3確認您的NAS IP ( 若已經知道您的IP即可略過確認IP的步驟 )
+      <a class="ntroduce-link" href="#step3">Step3 確認您的 Study123 NAS IP</a>
+    </div>
+    <div class="imgItems">
+      <MediaCard
+        image={loginSystem}
+        alt="登入補教系統的畫面"
+        caption="登入補教系統"
+        href="https://youtu.be/bogJYDmVshI"
+      >
+        <ol class="text-items">
+          <li>將您的NAS IP輸入至瀏覽器中並在最後加上「:8002」，例如 192.168.0.9:8002</li>
+          <li>登入補教系統 (帳號密碼您若忘記請與資訊部人員索取)</li>
+        </ol>
+      </MediaCard>
+
+      <MediaCard
+        image={addAccount}
+        alt="補教系統新增學員帳號的畫面"
+        caption="新增 - 學員帳號"
+        href="https://youtu.be/f3KObkTL-RU"
+      >
+        <ol class="text-items">
+          <li>點選左上角「人員管理」 &gt; 「學員人員管理」</li>
+          <li>滾輪滑至右面最底部，找到「新增學生帳號」並點擊</li>
+          <li>所有欄位皆須填入相應要求的內容</li>
+          <li>「行動電話」為您登入萬試通的密碼，請勿輸入超過10位數字 ( 建議您使用十個 1 )</li>
+        </ol>
+        <br />
+        <span class="notice">
+          特別注意：「生日」欄位預設值1994 5 15不代表已填入，您需要再次填入您自己設定的生日
+        </span>
+      </MediaCard>
+
+      <MediaCard
+        image={viewAccount}
+        alt="補教系統檢視學員帳號的畫面"
+        caption="檢視 - 學員帳號"
+        href="https://youtu.be/d1ZrSxhL6lE"
+      >
+        <ol class="text-items">
+          <li>點選左上角「人員管理」 &gt; 「學員人員管理」</li>
+          <li>找到您需要登入的帳號，例如編號50號</li>
+          <li>點選該帳號欄位右側的「編輯資訊」進入編輯頁面</li>
+          <li>「行動電話」欄位則代表該帳號的密碼</li>
+        </ol>
+      </MediaCard>
+    </div>
+  </SectionCard>
+
+  <div class="nextStep"><i class="bx bx-chevrons-down" aria-hidden="true"></i></div>
+
+  <SectionCard id="overlist01">
+    <div class="ntroduce">避免資料庫中途因斷電導致損毀</div>
+    <div class="ntroduce">
+      請先下載 " IP找尋助手 "
+      <LinkButton href={synologyAssistantUrl} external>
+        IP找尋助手 ( Synology Assistant_檔案大小: 10.2MB ) 下載
+      </LinkButton>
+    </div>
+    <div class="imgItems">
+      <MediaCard
+        image={ipSearch}
+        alt="使用 Synology Assistant 搜尋 NAS IP 的畫面"
+        caption="使用Assistant找尋您的IP"
+        href="https://youtu.be/aqv1bY7lNnI"
+      >
+        <ol class="text-items">
+          <li>打開Synology Assistant</li>
+          <li>搜尋找到NAS主機名稱為「Study123」的NAS IP</li>
+        </ol>
+      </MediaCard>
+      <MediaCard
+        image={enableContainer}
+        alt="關閉 NAS 管理系統中容器的畫面"
+        caption="關閉NAS管理系統中的容器"
+        href="https://youtu.be/sFu5Ga1GgTY"
+      >
+        <ol class="text-items">
+          <li>將您的NAS IP輸入到瀏覽器中</li>
+          <li>登入NAS控制頁面(帳號密碼若忘記請與資訊部索取)</li>
+          <li>進入docker&gt;容器&gt;關閉名為hls-ubuntu容器</li>
+          <li>確保名為hls-ubuntu容器開關呈現灰色</li>
+        </ol>
+        <br />
+        <span class="notice">
+          特別注意：因為synology公司NAS系統更新的關係，有可能您的docker會改為Container Manager
+        </span>
+      </MediaCard>
+      <div class="img-item">
+        <p>
+          <img
+            src={powerOffMedia}
+            alt="長按 NAS 電源鍵關機的動畫示意"
+            width="540"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="title">關機</span>
+        </p>
+        <ol class="text-items">
+          <li>請確認您已經關閉容器</li>
+          <li>長按電源鍵大約10~15秒左右直至燈號熄滅</li>
+          <li>確認所有燈號皆已熄滅</li>
+        </ol>
+      </div>
+    </div>
+  </SectionCard>
+
+  <SiteFooter />
+</Layout>

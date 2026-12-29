@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+  icon: string;
+  title: string;
+  description: string;
+  external?: boolean;
+}
+
+const { href, icon, title, description, external = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class="item-card"
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+>
+  <i class={`bx ${icon}`} aria-hidden="true"></i>{title}
+  <div class="ntroduce">
+    {description}
+  </div>
+</a>
