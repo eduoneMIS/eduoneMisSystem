@@ -212,21 +212,6 @@
   line-height: 1;
 }
 
-.action-link--accent {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  box-shadow: 0 10px 26px rgba(247, 187, 1, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-.action-link--accent:hover {
-  background: var(--color-accent-bright);
-}
-
-.action-link--accent .action-link__icon,
-.action-link--accent .action-link__ext {
-  color: inherit;
-}
-
 /* ---------- 媒體卡片（截圖） ---------- */
 .media-grid {
   display: grid;

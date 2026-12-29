@@ -3,14 +3,13 @@ interface Props {
   href: string;
   external?: boolean;
   icon?: string;
-  variant?: 'glass' | 'accent';
 }
 
-const { href, external = false, icon, variant = 'glass' } = Astro.props;
+const { href, external = false, icon } = Astro.props;
 ---
 
 <a
-  class:list={['action-link', `action-link--${variant}`]}
+  class="action-link"
   href={href}
   {...external ? { target: '_blank', rel: 'noopener' } : {}}
 >
